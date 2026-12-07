@@ -1,6 +1,16 @@
-# CapCut Shorts Pipeline
+# CapCut Shorts pipeline
 
-Turn a YouTube moment into a CapCut Short with auto captions.
+Turns a YouTube video into a vertical Short with word-by-word captions, ready to edit in CapCut. An AI assistant can drive the whole pipeline through an MCP server.
+
+- Finds candidate moments: downloads the video and transcript with yt-dlp, then scores transcript windows on hooks, curiosity, punchlines, emotion and slow passages, or on how well they match a text prompt (`viral.py`).
+- Cuts the chosen shot to MP4.
+- Transcribes the finished clip with OpenAI Whisper at word level and groups words into 2 to 5 word phrases (`caption.py`).
+- Writes a 9:16 CapCut draft with one editable text clip per word, highlighted in yellow (`capcut_export.py`).
+- Exposes each step as an MCP tool (`server.py`, built with FastMCP), so Cursor or another MCP client can call `youtube_find_viral_tool`, `finalize_ready_video_tool` and the others.
+
+Stack: Python, OpenAI Whisper, yt-dlp, FastMCP, Pydantic. Tests: `tests/test_viral.py`.
+
+## How we use it
 
 This project is built for a **two-person workflow**:
 
