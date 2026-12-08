@@ -106,7 +106,7 @@ Optional prompt examples for stage 3:
 ## Folder structure
 
 ```text
-capcutedit/
+youtube-shorts-whisper-captions/
 ├── README.md
 ├── pyproject.toml
 ├── src/yt_shorts_capcut/     # Python package (pipeline + MCP server)
@@ -258,4 +258,4 @@ You do **not** need to install CapCut tooling for stage 2. Just drop the finishe
 
 ## Repo
 
-https://github.com/tahaabdelkrimdouik/capcutedit
+https://github.com/tahaabdelkrimdouik/youtube-shorts-whisper-captions
